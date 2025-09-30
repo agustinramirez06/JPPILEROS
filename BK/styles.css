@@ -1,0 +1,436 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      #165a96,
+      #165a96 2px,
+      #1871b3 2px,
+      #1871b3 4px
+    );
+  background-size: cover;
+  color: white;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.2); /* oscurece un poco */
+  backdrop-filter: blur(1px);
+  z-index: -1;
+}
+
+header {
+  background-color: #202c59;
+  color: white;
+  padding: 0px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 390px) {
+  header {
+    padding: 0 5px; /* Reducimos el padding lateral */
+  }
+  .logo-img {
+    height: 50px; /* Reducimos el tamaño del logo */
+  }
+
+  .titulo-ranking {
+    font-size: 0.9rem; /* Reducimos el tamaño del texto */
+  }
+
+  .nav-links {
+    gap: 5px;
+    padding-top: 10px;
+  }
+
+  .navbar-toggler {
+    margin-left: 5px; /* Le damos un poco menos de margen */
+  }
+}
+
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 80px;
+  transition: all 0.3s ease;
+}
+
+.nav-links {
+  flex-direction: column;
+  gap: 10px;
+}
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ffd700;
+}
+
+.titulo-ranking {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.navbar-toggler {
+  background: none;
+  border: none;
+  margin-left: auto; /* lo empuja hacia la derecha */
+  display: block; /* solo visible en móvil */
+}
+
+@media (min-width: 768px) {
+  .navbar-toggler {
+    display: none; /* Ocultar en pantallas grandes */
+  }
+}
+
+@media (max-width: 767.98px) {
+  #navbarNav {
+    justify-content: center !important;
+    
+  }
+  #navbarNav .navbar-nav {
+    flex-direction: column;
+    align-items: center;
+    padding-top: -15rem !important;
+  }
+}
+
+
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,255,255,1)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* Responsive ajustes */
+@media (max-width: 768px) {
+  .logo-img {
+    height: 60px;
+  }
+  .titulo-ranking {
+      font-size: 1rem;
+  }
+  }
+
+
+.ranking-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start; /* o center, según lo que prefieras */
+  padding: 40px 20px;
+  gap: 40px; /* aumentamos un poco el espacio entre tarjetas */
+}
+
+.ranking-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 350px;
+}
+
+.ranking-card:hover {
+  transform: translateY(-5px);
+}
+
+.ranking-card h2 {
+  margin-bottom: 15px;
+  font-size: 28px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #ffd700;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.ranking-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.ranking-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  transition: transform 0.3s ease-in-out, opacity 0.5s ease-in-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+/* Desactivar hover en móviles */
+@media (max-width: 768px) {
+  .ranking-card:hover .ranking-image img {
+    transform: none;
+  }
+    .ranking-card:hover {
+      transform: none;
+    }
+    
+}
+.ranking-card:hover .ranking-image img {
+  transform: scale(1.03);
+}
+
+
+.select-container {
+  align-items: center; /* centra verticalmente */
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  width: 100%;
+  flex-wrap: wrap;
+  max-width: 400px; /* mismo ancho que las imágenes */
+  margin: 0 auto 20px auto;
+  position: relative;
+}
+
+
+
+
+.tennis-ball {
+  position: absolute;
+  top: 50%;
+  left: 15px; /* distancia desde la izquierda */
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  transition: transform 0.4s ease;
+  pointer-events: none; /* evita que bloquee clics en el select */
+}
+
+.select-container select {
+  width: 100%;
+  padding: 10px 15px 10px 45px; /* espacio para la pelota */
+  border-radius: 25px;
+  border: 2px solid #ffd700;
+  background-color: #202c59;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  line-height: 1.2;
+  appearance: none;
+  text-align: center; /* o center si preferís el texto centrado horizontalmente */
+}
+
+@media (max-width: 768px) {
+  .select-container:hover .tennis-ball,
+  .select-container:focus-within .tennis-ball {
+    transform: translateY(-50%) rotate(360deg) scale(1); /* sin agrandarla */
+  }
+}
+.select-container:hover .tennis-ball {
+  transform: translateY(-50%) rotate(360deg) scale(1.2);
+}
+.select-container select:hover {
+  background-color: #293573;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ranking-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+  }
+}
+
+
+.select-container::after {
+  content: "▼";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffd700;
+  font-size: 16px;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+footer {
+  background-color: #202c59; /* Mismo color de fondo que el header */
+  color: white; /* Color del texto */
+  text-align: center; /* Centra el texto */
+  padding: 15px 0; /* Espaciado superior e inferior */
+  position: relative; /* Para que se mantenga en su lugar */
+  bottom: 0; /* Asegura que esté al final de la página */
+  width: 100%; /* Asegura que ocupe todo el ancho */
+}
+
+footer p {
+  margin: 0; /* Elimina el margen por defecto */
+  font-size: 14px; /* Ajusta el tamaño de la fuente si es necesario */
+}
+
+/* estilos canchas.html */
+
+.complejos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch; /* clave para igualar la altura */
+  gap: 40px;
+}
+.complejo {
+  text-align: center;
+  max-width: 200px; /* Ajusta el ancho según sea necesario */
+}
+
+
+.complejo-logo {
+  width: 100%; /* Ajusta el tamaño del logo */
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.map-container {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.social-media {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.social-icon {
+  width: 40px; /* Ajusta el tamaño del ícono */
+  height: auto;
+}
+.complejo-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  margin: 20px;
+  transition: transform 0.3s ease;
+}
+.complejo-card:hover {
+  transform: translateY(-5px);
+}
+.complejo-card h4 {
+  margin: 15px 0 10px;
+  font-size: 20px;
+  border-bottom: 1px solid #ffd700;
+  display: inline-block;
+  padding-bottom: 5px;
+  color: #ffd700;
+}
+
+.insta-button {
+  display: inline-block;
+  align-items: center;
+  gap: 10px;
+  background: #293573;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 25px;
+  border: 2px solid #ffd700;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  width: 100%;
+
+}
+.insta-button:hover {
+  background-color: #293573;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+.insta-button img {
+  width: 25px;
+  height: 25px;
+}
+
+@media (max-width: 768px) {
+  .complejos {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.map-button {
+    display: inline-block;
+  align-items: center;
+  gap: 10px;
+  background: #293573;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 25px;
+  border: 2px solid #ffd700;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  width: 100%;
+}
+.map-button:hover {
+  background-color: #293573;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+/* Estilos específicos para las ranking-card dentro de la <main> de canchas.html */
+body:not(.index-page) main.ranking-container .ranking-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%; /* Esto hará que cada card intente ocupar toda la altura de su fila */
+  min-height: 0;
+}
+
+/* Aseguramos que el contenido interno no se estire innecesariamente */
+body:not(.index-page) main.ranking-container .ranking-card > * {
+  align-self: stretch;
+}
+
+
+/* Estilos para la sección de botones (para agruparlos) */
+.ranking-card .botones-card {
+  display: flex;
+  flex-direction: column; /* Apilamos los botones verticalmente */
+  gap: 10px; /* Espacio entre los botones */
+}
+
+
